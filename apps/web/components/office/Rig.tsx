@@ -1,0 +1,17 @@
+'use client';
+import {useEffect,useMemo,useRef} from 'react';import {useFrame} from '@react-three/fiber';import {useGLTF} from '@react-three/drei';import * as T from 'three';import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js';import {type Actor,type Pose} from '../../lib/character-demo';
+const library=new Map<string,T.AnimationClip>();
+function clip(state:Pose,seated:boolean){const key=state+seated;if(library.has(key))return library.get(key)!;const tracks:T.KeyframeTrack[]=[];const times=[0,.25,.5,.75,1];const sit=seated||['seated','typing','meeting','sitting','rising'].includes(state);const fraction=(t:number)=>state==='sitting'?t:state==='rising'?1-t:sit?1:0;
+ tracks.push(new T.VectorKeyframeTrack('Hips.position',times,times.flatMap(t=>[0,.95-.27*fraction(t),0])));
+ for(const bone of ['Head','Spine','ArmL','ArmR','ForeL','ForeR','ThighL','ThighR','ShinL','ShinR']){const values=times.flatMap(t=>{const s=bone.endsWith('L')?1:-1,w=Math.sin(t*2*Math.PI)*s,f=fraction(t);let x=0,y=0,z=0;
+ if(bone.startsWith('Thigh'))x=-1.46*f+(state==='walking'?.51*w:0);if(bone.startsWith('Shin'))x=1.52*f+(state==='walking'?.65*Math.max(0,-w):0);
+ if(bone.startsWith('Arm')){z=.07*s;x=state==='walking'?-.35*w:state==='typing'?-.54:state==='coffee'&&s>0?-.87:-.12*f;if(state==='talking'&&s<0)x=-.47-.14*w}
+ if(bone.startsWith('Fore'))x=state==='typing'?-1.06+.12*w:state==='coffee'&&s>0?-1.76:state==='talking'&&s<0?-1.04:-.20;
+ if(bone==='Head'){x=state==='listening'?.08*w:state==='typing'?.15:0;y=state==='meeting'||state==='talking'?.14*w:0}if(bone==='Spine')x=state==='typing'?.09:state==='idle'?.025*w:0;return new T.Quaternion().setFromEuler(new T.Euler(x,y,z)).toArray()});tracks.push(new T.QuaternionKeyframeTrack(bone+'.quaternion',times,values))}
+ const result=new T.AnimationClip(key,1,tracks);library.set(key,result);return result}
+export function Rig({actor,detail=false,motion=true}:{actor:Actor;detail?:boolean;motion?:boolean}){const {scene}=useGLTF(`/characters/${actor.id}${detail?'':'-low'}.glb`,false,false);const model=useMemo(()=>clone(scene),[scene]);const mixer=useMemo(()=>new T.AnimationMixer(model),[model]);const last=useRef<T.AnimationAction|null>(null);
+ useEffect(()=>()=>{mixer.stopAllAction();mixer.uncacheRoot(model);model.traverse(o=>{if(o instanceof T.SkinnedMesh)o.skeleton.dispose()})},[model,mixer]);
+ useFrame((_,dt)=>{const sitting=actor.at.startsWith('PTE')||actor.at.startsWith('meeting');const c=clip(actor.state,sitting),action=mixer.clipAction(c);if(last.current!==action){action.reset().play();if(last.current&&motion)last.current.crossFadeTo(action,.16,false);else last.current?.stop();last.current=action}if(['rising','sitting'].includes(actor.state)){action.paused=true;action.time=Math.min(1,actor.clock/.55)}else{action.paused=!motion||!(actor.perform||actor.state==='walking')}mixer.update(Math.min(dt,.18))});
+ return <primitive object={model}/>}
+// Optional named morph channels; the original placeholder GLBs have none.
+export function setFacialChannel(root:T.Object3D,name:string,value:number){root.traverse(o=>{if(o instanceof T.Mesh&&o.morphTargetDictionary&&o.morphTargetInfluences){const i=o.morphTargetDictionary[name];if(i!==undefined)o.morphTargetInfluences[i]=T.MathUtils.clamp(value,0,1)}})}

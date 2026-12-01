@@ -1,0 +1,1 @@
+{"name":"@hq/worker","private":true,"type":"module","scripts":{"demo":"tsx src/demo.ts","dev":"tsx src/index.ts","build":"tsc","typecheck":"tsc --noEmit","start":"node dist/index.js"},"dependencies":{"@hq/domain":"workspace:*","@hq/runtime":"workspace:*"}}

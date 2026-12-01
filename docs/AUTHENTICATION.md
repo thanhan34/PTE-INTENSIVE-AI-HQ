@@ -1,0 +1,8 @@
+# Development CEO verification
+
+1. Use only the new Clerk **development** application. In its dashboard confirm the instance and restrict sign-ups. Enroll An Đoàn personally; enable MFA for this account. Do not use another person's account, an email comparison or a browser-provided role.
+2. Store the matching development publishable key (`pk_test_…`) and secret (`sk_test_…`) in the ignored `apps/web/.env.local`. Do not overwrite the existing local keys with blanks. Copy the verified dashboard user ID into `HQ_CEO_CLERK_USER_ID`. Do not put this or any private key in a `NEXT_PUBLIC_` variable.
+3. Set `HQ_DEV_AUTH=1`, keep `HQ_ALLOW_PAID=0`, configure the emulator, restart the server. Use `http://localhost:3000/sign-in`, then `/employees`. If the hostname changes, sign in again; only the two local origins on port 3000 are accepted for authenticated commands.
+4. With a signed-out browser confirm the private command fails. Sign in as a different test user and verify denial. Sign in as the verified CEO and run a mock chat. Revoke the session and repeat denial. These real-session checks are a manual acceptance gate, not proved by direct repository tests.
+
+Clerk middleware establishes session context; the route independently requires an authenticated user session and the exact allowlisted user ID before processing commands. The origin, method and content type checks are additional CSRF controls. Development authentication disabled means no private access, not automatic CEO access. Denials emit sanitized stderr events and attempt persistent audit if the DB is configured. Never print tokens or credentials. The public HQ shell contains fictional data, not conversation history.

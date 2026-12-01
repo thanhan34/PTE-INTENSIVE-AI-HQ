@@ -1,0 +1,20 @@
+{
+  "browser": "158.0.8127.37",
+  "loadedMs": 6278,
+  "hq": {
+    "calls": 163,
+    "triangles": 81786,
+    "frames": 3,
+    "width": 1152,
+    "height": 530
+  },
+  "idleDelta": 0,
+  "meetingMs": 41278,
+  "meetingFrames": 189,
+  "meeting": {
+    "calls": 25,
+    "triangles": 30204
+  },
+  "errors": [],
+  "external": []
+}

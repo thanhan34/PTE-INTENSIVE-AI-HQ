@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/.env*
+**/*.log
+.git
+**/.clerk
+**/.firebase
+**/.emulator-data

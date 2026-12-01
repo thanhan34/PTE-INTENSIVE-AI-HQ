@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {Agent,employees,departments,approve,TaskEvent,Budget} from '../src/index';
+const task={id:'T1',title:'Draft',agentId:'PTE001',state:'awaiting_approval',estimateVnd:50}, budget={id:'B',limitVnd:100,spentVnd:30,reservedVnd:20};
+test('six distinct agents belong to known departments and cannot grant approval',()=>{assert.equal(new Set(employees.map(e=>e.id)).size,6);for(const e of employees){assert.ok(departments.some(d=>d.id===e.departmentId));assert.equal(Agent.safeParse({...e,permissions:['approval.decide']}).success,false);}});
+test('only the configured human can approve; denials are audited',()=>{for(const a of [null,{kind:'agent' as const,id:'ceo'},{kind:'human' as const,id:'other'}]){const r=approve(a,'ceo',task,budget);assert.equal(r.audit.outcome,'denied');assert.deepEqual(r.budget,budget);}assert.equal(approve({kind:'human',id:'ceo'},undefined,task,budget).audit.outcome,'denied');});
+test('reserve once within budget',()=>{const a={kind:'human' as const,id:'ceo'},r=approve(a,'ceo',task,budget);assert.equal(r.task.state,'approved');assert.equal(r.budget.reservedVnd,70);assert.equal(approve(a,'ceo',r.task,r.budget).audit.outcome,'denied');assert.equal(approve(a,'ceo',{...task,estimateVnd:51},budget).audit.outcome,'denied');});
+test('reject invalid state events and invalid money',()=>{assert.equal(TaskEvent.safeParse({type:'execute'}).success,false);assert.equal(Budget.safeParse({...budget,reservedVnd:-1}).success,false);});

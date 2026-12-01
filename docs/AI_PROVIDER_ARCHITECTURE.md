@@ -1,0 +1,9 @@
+# Provider boundary
+
+`Provider.generate(context, signal)` returns unknown input to the strict turn validator. Context includes system instructions, agent, task, model policy result, output limit and separately labeled untrusted memory/conversation/tool observations. Mock selection and response generation are deterministic; UUIDs, audit timestamps and ledger headroom are not. Mock generation uses role-specific local tool results, not a language model.
+
+OpenAI, Anthropic and Gemini each have a disabled adapter instance. They contain no SDK client, endpoint URL, API key read, model ID or live price. Calling one fails closed. Setting a secret cannot enable it. The runtime additionally rejects non-mock providers. The historical Phase 1 text-generation type is not a live adapter.
+
+Economy, balanced and advanced map only to matching approved fixture tiers. Automatic selects the cheapest eligible fixture meeting required complexity capabilities, context size and spend cap. An explicit tier that cannot satisfy the task fails; it does not buy the next tier. Context and aggregate token limits are rechecked on every turn. Fixture identifiers and 1/2/3 VND-per-unit rates are synthetic configuration, not vendor claims. Units are UTF-8 serialized bytes divided by four, rounded up, not real provider tokens.
+
+Before any future live activation: verify provider availability, ID, capabilities, limits and dated pricing from authoritative sources, establish actual tokenizer/usage reconciliation, review provider data retention and obtain separate CEO approval. No live verification or activation was needed or performed here.

@@ -1,0 +1,3 @@
+import {Store} from '../lib/live/store';import assert from 'node:assert/strict';
+async function main(){const [fixture,actor,conversation,id]=process.argv.slice(2);assert.equal(process.env.FIRESTORE_EMULATOR_HOST,'127.0.0.1:8184');const db=new Store();db.root=db.db.collection('hq4bAcceptance').doc(fixture);const messages=await db.history(actor,conversation,'PTE001');assert.equal(messages.length,2);assert.equal((await db.ref('reservations',id).get()).get('status'),'held');await db.db.terminate()}
+main().catch(()=>{process.exitCode=1});

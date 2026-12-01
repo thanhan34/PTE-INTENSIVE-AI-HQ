@@ -1,0 +1,7 @@
+# One approval, one dispatch
+
+Every private chat turn, even a mock one, requires a proposal. The action snapshots the employee, conversation, prompt, resolved history and memory, instructions, mode, model, token ceilings, FX, review date and estimated VND. The stored SHA-256 digest is checked at decision and recomputed from the action on reservation. A UUID identifies the execution and approval; creating it twice fails. Only the verified owner can decide, and only while pending and unexpired (five minutes).
+
+Approve, reject or cancel are terminal decisions for that pending request. Approval is consumed by reservation. An expired unused approval cannot authorize a call. Spending also needs a separately armed ten-minute live gate. The dispatch transaction checks the gate again; emergency stop blocks future live dispatches, but cannot undo a request already sent. Press **Dừng tạo** to cancel the current stream. Never equate cancellation with zero billable tokens.
+
+**Tải hội thoại** runs recovery. An expired held reservation releases at zero only if its state is still held inside the same transaction. An expired dispatched reservation is marked uncertain and continues to occupy its budget. Ledger reconciliation and usage records are atomic. Do not edit balances directly or replay uncertain executions. Operator/invoice reconciliation tooling is not implemented.

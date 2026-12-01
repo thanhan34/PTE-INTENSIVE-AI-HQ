@@ -1,0 +1,12 @@
+services:
+  web:
+    build: {context: ., target: web}
+    ports: ["127.0.0.1:3000:3000"]
+  worker:
+    build: {context: ., target: worker}
+  redis:
+    image: redis:7-alpine
+    profiles: [queue-dev]
+    networks: [queue]
+networks:
+  queue: {internal: true}

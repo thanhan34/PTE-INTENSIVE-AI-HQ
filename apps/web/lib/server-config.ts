@@ -1,0 +1,2 @@
+import 'server-only';
+export function integrationStatus(){return {mode:'mock',clerk:{enabled:false,configured:Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY&&process.env.CLERK_SECRET_KEY&&process.env.HQ_CEO_CLERK_USER_ID)},firebase:{enabled:false,configured:Boolean(process.env.FIREBASE_PROJECT_ID&&process.env.FIREBASE_STORAGE_BUCKET&&process.env.GOOGLE_APPLICATION_CREDENTIALS)}} as const;}

@@ -1,0 +1,1 @@
+export default {content:['./app/**/*.{ts,tsx}','./components/**/*.{ts,tsx}'],theme:{extend:{colors:{hq:'#0B0F14',accent:'#FF6B00'}}}};

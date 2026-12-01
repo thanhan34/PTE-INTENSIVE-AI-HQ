@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.turbo/
+dist/
+.env*
+!.env.example
+*.tsbuildinfo
+*.log
+.clerk/
+.firebase/
+.emulator-data/

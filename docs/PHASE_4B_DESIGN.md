@@ -1,0 +1,9 @@
+# Private employee chat: local readiness gate
+
+The visible HQ remains a demonstration. The CEO channel beneath the office, employee directory and individual profiles is separate from the Phase 4A sandbox. Its commands go to `POST /api/ceo`; no worker, character, browser role flag or model can authorize a command. The six identities and role instructions come from the existing registry. No external tool, messaging, shell, delegation or deployment is exposed.
+
+The request path is: verified development Clerk session → exact server-side CEO user ID → same-origin JSON command → ownership and schema checks → immutable proposal → CEO decision → Firestore reservation → dispatch boundary → streamed reply → atomic settlement. Data returned by a model is text, never code. In the office the panel shows persisted execution status on history refresh and incremental status while submitting; there is no fabricated animation or autonomous CEO movement.
+
+Phase 4A baselines: 15 tests, four successful type checks, two uncached builds; browser evidence under `docs/evidence/phase-4b/baseline`. Its budgets, history, active controllers and simulated memory are process-local. It remains available only as a separate opt-in mock. Phase 4B persists records in Firestore, but its HTTP stream and cancellation signal are ephemeral; it is not a durable queue. A disconnected stream cannot be reattached. Refresh history rather than blindly repeating a send.
+
+Read AUTHENTICATION, FIREBASE_SETUP, OPENAI_SETUP, APPROVAL_WORKFLOW, PERSISTENT_MEMORY and LIVE_AI_ACCEPTANCE before arming anything. Final semi-realistic art and physical-GPU review remain separate visual work.

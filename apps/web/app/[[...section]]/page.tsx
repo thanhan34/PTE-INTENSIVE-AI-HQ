@@ -1,0 +1,2 @@
+import {notFound} from 'next/navigation';import Shell from '../../components/Shell';import {routes} from '../../lib/routes';
+export default async function Page({params}:{params:Promise<{section?:string[]}>}){const {section=[]}=await params;const route=section[0]||'overview';if(section.length>1||!routes.includes(route))notFound();return <Shell route={route}/>;}

@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {employees} from '@hq/domain';import {rooms,seatX} from './office-layout';
+test('eight distinct sites and one workstation per registry employee',()=>{assert.equal(new Set(rooms.map(r=>r.id)).size,8);assert.equal(new Set(rooms.map(r=>[r.x,r.z].join(':'))).size,8);assert.deepEqual(rooms.flatMap(r=>r.seats).sort(),employees.map(e=>e.id).sort());for(const r of rooms)assert.equal(new Set(r.seats.map((_,i)=>seatX(r,i))).size,r.seats.length);assert.deepEqual(rooms.find(r=>r.id==='ceo')?.seats,[])});

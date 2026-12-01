@@ -1,0 +1,14 @@
+import {z} from 'zod';import {Citation,deny,type Agent} from './contracts.ts';
+export const Scope=z.enum(['company','department','personal','project','conversation']);type Scope=z.infer<typeof Scope>;
+export const RecordSchema=z.strictObject({id:z.string(),scope:Scope,namespace:z.string(),text:z.string().max(400),source:z.string(),provenance:z.literal('fictional-fixture'),sensitivity:z.enum(['demo','restricted']),at:z.iso.datetime(),expires:z.iso.datetime(),version:z.number().int().positive()});type Memory=z.infer<typeof RecordSchema>;
+export interface MemoryRepository{read(a:Agent,conversation:string,scope:Scope,key:string):Memory[]}
+export function namespaces(a:Agent,conversation:string):Record<Scope,string>{return {company:'demo-company',department:a.departmentId,personal:a.id,project:a.project,conversation:`${a.id}:${conversation}`}}
+export class LocalMemory implements MemoryRepository{
+ private rows:Memory[];constructor(rows:unknown[]=[],private now=()=>Date.now()){this.rows=rows.map(r=>RecordSchema.parse(r))}
+ read(a:Agent,conversation:string,scope:Scope,key:string){if(namespaces(a,conversation)[scope]!==key)deny('MEMORY_DENIED');const now=this.now();return structuredClone(this.rows.filter(r=>r.scope===scope&&r.namespace===key&&r.sensitivity==='demo'&&Date.parse(r.at)<=now&&Date.parse(r.expires)>now))}
+}
+export const demoMemory=()=>new LocalMemory([{id:'fiction-01',scope:'company',namespace:'demo-company',text:'Ví dụ hư cấu: trình bày bản nháp để sếp nhận xét.',source:'fixture:writing-example',provenance:'fictional-fixture',sensitivity:'demo',at:'2026-01-01T00:00:00Z',expires:'2030-01-01T00:00:00Z',version:1}]);
+const Document=Citation.extend({title:z.string(),text:z.string().max(600),departments:z.array(z.string()),approval:z.enum(['demo-approved','pending']),provenance:z.literal('fictional-fixture')});type Doc=z.infer<typeof Document>;
+export interface KnowledgeRepository{search(a:Agent,term:string):Doc[];read(a:Agent,id:string):Doc}
+const fixture={documentId:'demo-brief',version:1,source:'fixture:demo-brief',date:'2026-12-01',title:'Mẫu báo cáo hư cấu',text:'Dữ liệu mẫu: mục tiêu, bằng chứng và bước tiếp theo. Không phải chính sách công ty hoặc yêu cầu visa.',departments:['D1','D2','D3','D4'],approval:'demo-approved',provenance:'fictional-fixture'};
+export class LocalKnowledge implements KnowledgeRepository{private docs:Doc[];constructor(rows:unknown[]=[fixture]){this.docs=rows.map(x=>Document.parse(x))}private visible(a:Agent){return this.docs.filter(d=>d.approval==='demo-approved'&&d.departments.includes(a.departmentId))}search(a:Agent,term:string){return structuredClone(this.visible(a).filter(d=>(d.title+d.text).toLowerCase().includes(term.toLowerCase())).slice(0,4))}read(a:Agent,id:string){const d=this.visible(a).find(d=>d.documentId===id);return d?structuredClone(d):deny('DOCUMENT_DENIED')}}

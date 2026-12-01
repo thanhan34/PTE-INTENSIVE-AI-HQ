@@ -1,0 +1,261 @@
+{
+  "browser": "158.0.8127.37",
+  "routes": {
+    "overview": 200,
+    "employees": 200,
+    "departments": 200,
+    "tasks": 200,
+    "meetings": 200,
+    "knowledge": 200,
+    "approvals": 200,
+    "models": 200,
+    "budget": 200,
+    "audit": 200,
+    "settings": 200,
+    "office": 200
+  },
+  "operations": 403,
+  "defaultOff": 403,
+  "crossOrigin": 403,
+  "completed": {
+    "id": "7e64ad4d-5b23-47c7-a8a0-e04919a1f7d3",
+    "agentId": "PTE005",
+    "mode": "sandbox",
+    "state": "COMPLETED",
+    "promptVersion": "vi.1",
+    "usage": {
+      "input": 323,
+      "output": 117,
+      "estimatedVnd": 2606,
+      "actualVnd": 882
+    },
+    "events": [
+      {
+        "type": "sandbox.execution.state",
+        "mode": "sandbox",
+        "runId": "7e64ad4d-5b23-47c7-a8a0-e04919a1f7d3",
+        "agentId": "PTE005",
+        "state": "IDLE",
+        "sequence": 1,
+        "at": "2026-12-01T09:33:25.427Z"
+      },
+      {
+        "type": "sandbox.execution.state",
+        "mode": "sandbox",
+        "runId": "7e64ad4d-5b23-47c7-a8a0-e04919a1f7d3",
+        "agentId": "PTE005",
+        "state": "QUEUED",
+        "sequence": 2,
+        "at": "2026-12-01T09:33:25.428Z"
+      },
+      {
+        "type": "sandbox.execution.state",
+        "mode": "sandbox",
+        "runId": "7e64ad4d-5b23-47c7-a8a0-e04919a1f7d3",
+        "agentId": "PTE005",
+        "state": "RUNNING",
+        "sequence": 3,
+        "at": "2026-12-01T09:33:25.429Z"
+      },
+      {
+        "type": "sandbox.execution.state",
+        "mode": "sandbox",
+        "runId": "7e64ad4d-5b23-47c7-a8a0-e04919a1f7d3",
+        "agentId": "PTE005",
+        "state": "RESEARCHING",
+        "sequence": 4,
+        "at": "2026-12-01T09:33:25.447Z"
+      },
+      {
+        "type": "sandbox.execution.state",
+        "mode": "sandbox",
+        "runId": "7e64ad4d-5b23-47c7-a8a0-e04919a1f7d3",
+        "agentId": "PTE005",
+        "state": "RUNNING",
+        "sequence": 5,
+        "at": "2026-12-01T09:33:25.463Z"
+      },
+      {
+        "type": "sandbox.execution.state",
+        "mode": "sandbox",
+        "runId": "7e64ad4d-5b23-47c7-a8a0-e04919a1f7d3",
+        "agentId": "PTE005",
+        "state": "COMPLETED",
+        "sequence": 6,
+        "at": "2026-12-01T09:33:25.473Z"
+      }
+    ],
+    "audit": [
+      {
+        "at": "2026-12-01T09:33:25.428Z",
+        "action": "state",
+        "detail": "IDLE"
+      },
+      {
+        "at": "2026-12-01T09:33:25.428Z",
+        "action": "state",
+        "detail": "QUEUED"
+      },
+      {
+        "at": "2026-12-01T09:33:25.429Z",
+        "action": "memory.read",
+        "detail": "1 sandbox records"
+      },
+      {
+        "at": "2026-12-01T09:33:25.429Z",
+        "action": "budget.reserve",
+        "detail": "2606"
+      },
+      {
+        "at": "2026-12-01T09:33:25.429Z",
+        "action": "state",
+        "detail": "RUNNING"
+      },
+      {
+        "at": "2026-12-01T09:33:25.429Z",
+        "action": "provider.turn",
+        "detail": "fixture-balanced step 1"
+      },
+      {
+        "at": "2026-12-01T09:33:25.446Z",
+        "action": "tool.request",
+        "detail": "knowledge.search"
+      },
+      {
+        "at": "2026-12-01T09:33:25.447Z",
+        "action": "state",
+        "detail": "RESEARCHING"
+      },
+      {
+        "at": "2026-12-01T09:33:25.463Z",
+        "action": "tool.validated",
+        "detail": "knowledge.search"
+      },
+      {
+        "at": "2026-12-01T09:33:25.463Z",
+        "action": "state",
+        "detail": "RUNNING"
+      },
+      {
+        "at": "2026-12-01T09:33:25.463Z",
+        "action": "provider.turn",
+        "detail": "fixture-balanced step 2"
+      },
+      {
+        "at": "2026-12-01T09:33:25.473Z",
+        "action": "budget.reconcile",
+        "detail": "882 used; 1724 released"
+      },
+      {
+        "at": "2026-12-01T09:33:25.473Z",
+        "action": "state",
+        "detail": "COMPLETED"
+      }
+    ],
+    "model": "fixture-balanced",
+    "output": {
+      "mode": "sandbox",
+      "summary": "Thưa sếp, em đã chuẩn bị bản mẫu: Kiểm chứng nguồn trước khi kết luận.",
+      "steps": [
+        "Chỉ có tài liệu hư cấu. Chưa có nguồn chính thức có ngày; em không kết luận về visa hoặc tư vấn di trú."
+      ],
+      "citations": [
+        {
+          "documentId": "demo-brief",
+          "version": 1,
+          "source": "fixture:demo-brief",
+          "date": "2026-12-01"
+        }
+      ]
+    }
+  },
+  "denied": {
+    "id": "ef0ded3a-1a7e-4055-849f-5e84adb2784e",
+    "agentId": "PTE005",
+    "mode": "sandbox",
+    "state": "BUDGET_EXCEEDED",
+    "promptVersion": "vi.1",
+    "usage": {
+      "input": 0,
+      "output": 0,
+      "estimatedVnd": 0,
+      "actualVnd": 0
+    },
+    "events": [
+      {
+        "type": "sandbox.execution.state",
+        "mode": "sandbox",
+        "runId": "ef0ded3a-1a7e-4055-849f-5e84adb2784e",
+        "agentId": "PTE005",
+        "state": "IDLE",
+        "sequence": 1,
+        "at": "2026-12-01T09:33:26.526Z"
+      },
+      {
+        "type": "sandbox.execution.state",
+        "mode": "sandbox",
+        "runId": "ef0ded3a-1a7e-4055-849f-5e84adb2784e",
+        "agentId": "PTE005",
+        "state": "QUEUED",
+        "sequence": 2,
+        "at": "2026-12-01T09:33:26.526Z"
+      },
+      {
+        "type": "sandbox.execution.state",
+        "mode": "sandbox",
+        "runId": "ef0ded3a-1a7e-4055-849f-5e84adb2784e",
+        "agentId": "PTE005",
+        "state": "BUDGET_EXCEEDED",
+        "sequence": 3,
+        "at": "2026-12-01T09:33:26.527Z"
+      }
+    ],
+    "audit": [
+      {
+        "at": "2026-12-01T09:33:26.526Z",
+        "action": "state",
+        "detail": "IDLE"
+      },
+      {
+        "at": "2026-12-01T09:33:26.526Z",
+        "action": "state",
+        "detail": "QUEUED"
+      },
+      {
+        "at": "2026-12-01T09:33:26.527Z",
+        "action": "memory.read",
+        "detail": "1 sandbox records"
+      },
+      {
+        "at": "2026-12-01T09:33:26.527Z",
+        "action": "denied_or_stopped",
+        "detail": "BUDGET_EXCEEDED"
+      },
+      {
+        "at": "2026-12-01T09:33:26.527Z",
+        "action": "state",
+        "detail": "BUDGET_EXCEEDED"
+      }
+    ],
+    "error": "BUDGET_EXCEEDED"
+  },
+  "ledger": {
+    "2026-12:company": {
+      "limit": 180000,
+      "spent": 882,
+      "held": 0
+    },
+    "2026-12:D3": {
+      "limit": 60000,
+      "spent": 882,
+      "held": 0
+    },
+    "2026-12:PTE005": {
+      "limit": 24000,
+      "spent": 882,
+      "held": 0
+    }
+  },
+  "errors": [],
+  "external": []
+}

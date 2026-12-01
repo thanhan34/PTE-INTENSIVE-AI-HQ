@@ -1,0 +1,2 @@
+export const routes=['overview','office','employees','departments','tasks','meetings','knowledge','approvals','models','budget','audit','settings'];
+export const labels=['Tổng quan','Văn phòng 3D','Nhân sự AI','Phòng ban','Nhiệm vụ','Cuộc họp','Kho tri thức','Phê duyệt','Mô hình AI','Ngân sách','Nhật ký','Cài đặt'];
