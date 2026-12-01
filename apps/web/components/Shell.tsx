@@ -1,6 +1,6 @@
 'use client';import {CeoChat} from './CeoChat';
 import {AgentConsole} from './AgentConsole';import {EmployeeProfile} from './EmployeeProfile';import {useState} from 'react';import dynamic from 'next/dynamic';import Link from 'next/link';import {LayoutDashboard,Box,Users,Network,ListChecks,CalendarDays,BookOpen,ShieldCheck,Cpu,Wallet,ScrollText,Settings,ChevronRight,ArrowUpRight,Activity,Layers3,Menu,Radio,Building2,LockKeyhole,FlaskConical} from 'lucide-react';import {employees,departments} from '@hq/domain';import {labels,routes} from '../lib/routes';import Campus from './Campus';import {Card,Input,Button} from './ui/controls';
-const Office=dynamic(()=>import('./Office'),{ssr:false,loading:()=> <p>Đang tải không gian 3D…</p>});
+const Office=dynamic(()=>import('./DaylightOffice'),{ssr:false,loading:()=> <p>Đang tải không gian 3D…</p>});
 const icons=[LayoutDashboard,Box,Users,Network,ListChecks,CalendarDays,BookOpen,ShieldCheck,Cpu,Wallet,ScrollText,Settings];
 const stats=[['Nhân sự AI','06','Hồ sơ đã khởi tạo'],['Phòng ban','04','Đơn vị chuyên môn'],['Nhiệm vụ','00','Chưa có nhiệm vụ'],['Chờ phê duyệt','00','Không có yêu cầu']];
 const notices=[['Khởi tạo trụ sở','Môi trường thử nghiệm đã sẵn sàng'],['Đăng ký nhân sự','6 hồ sơ AI trong danh bạ'],['Thiết lập quyền','CEO giữ quyền phê duyệt']];

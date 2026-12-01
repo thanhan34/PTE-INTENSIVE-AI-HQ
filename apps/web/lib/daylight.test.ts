@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {shots,canWalk} from './daylight';
+test('walkthrough clears the entrance and founder portal but not a glass panel or occupied desk',()=>{assert.equal(shots.length,8);assert.equal(shots[1].eye[1],1.65);assert.ok(canWalk(0,14));assert.ok(canWalk(-6,-3));assert.ok(!canWalk(-10,-3));assert.ok(!canWalk(3,14));assert.ok(!canWalk(8,-4));assert.ok(!canWalk(-7,6));assert.ok(!canWalk(15,0));assert.ok(!canWalk(NaN,0))});

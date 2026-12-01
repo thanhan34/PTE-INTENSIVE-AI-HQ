@@ -1,0 +1,121 @@
+{
+  "browser": "158.0.8127.37",
+  "renderer": "SwiftShader",
+  "readyMs": 3281,
+  "frames": [
+    {
+      "engine": "three.js r183",
+      "shot": "0",
+      "ready": "1",
+      "calls": "62",
+      "triangles": "490608",
+      "textures": "29",
+      "eye": "5.000,1.680,24.000",
+      "frames": "3",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "engine": "three.js r183",
+      "shot": "1",
+      "ready": "1",
+      "calls": "62",
+      "triangles": "490608",
+      "textures": "29",
+      "eye": "-1.500,1.650,11.200",
+      "frames": "4",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "engine": "three.js r183",
+      "shot": "2",
+      "ready": "1",
+      "calls": "38",
+      "triangles": "250992",
+      "textures": "29",
+      "eye": "1.200,1.640,11.000",
+      "frames": "5",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "engine": "three.js r183",
+      "shot": "3",
+      "ready": "1",
+      "calls": "53",
+      "triangles": "331172",
+      "textures": "29",
+      "eye": "0.500,1.670,1.200",
+      "frames": "6",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "engine": "three.js r183",
+      "shot": "4",
+      "ready": "1",
+      "calls": "35",
+      "triangles": "131644",
+      "textures": "29",
+      "eye": "-4.400,1.580,-6.900",
+      "frames": "7",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "engine": "three.js r183",
+      "shot": "5",
+      "ready": "1",
+      "calls": "25",
+      "triangles": "91548",
+      "textures": "29",
+      "eye": "3.800,1.650,1.300",
+      "frames": "8",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "engine": "three.js r183",
+      "shot": "6",
+      "ready": "1",
+      "calls": "32",
+      "triangles": "171544",
+      "textures": "29",
+      "eye": "28.000,26.000,34.000",
+      "frames": "9",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "engine": "three.js r183",
+      "shot": "7",
+      "ready": "1",
+      "calls": "43",
+      "triangles": "251296",
+      "textures": "29",
+      "eye": "1.401,1.650,4.180",
+      "frames": "15",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "idleFrames": 0,
+  "ops": 403,
+  "routes": {
+    "home": 200,
+    "employees": 200,
+    "departments": 200,
+    "tasks": 200,
+    "meetings": 200,
+    "knowledge": 200,
+    "approvals": 200,
+    "models": 200,
+    "budget": 200,
+    "audit": 200,
+    "settings": 200,
+    "office": 200
+  },
+  "errors": [],
+  "external": []
+}

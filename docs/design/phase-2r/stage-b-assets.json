@@ -1,0 +1,72 @@
+﻿[
+    {
+        "file":  "CHAIR-LICENSE.md",
+        "bytes":  773,
+        "sha256":  "52912EF39B0F19A2BF816DE4FC5A161D058C334A912633F5470CF2C83E9C10C5"
+    },
+    {
+        "file":  "concrete-diffuse.jpg",
+        "bytes":  248844,
+        "sha256":  "7DE3E5A56102F1AFDEF4B1CA0C283F67ABA5D5B345CBC8FC952811A2D5AF468B"
+    },
+    {
+        "file":  "concrete-nor_gl.jpg",
+        "bytes":  192757,
+        "sha256":  "FCDA391B57A816D646AE15544688BE53790478DA5CD48DBE514B3C6901415E61"
+    },
+    {
+        "file":  "concrete-rough.jpg",
+        "bytes":  318550,
+        "sha256":  "C7F026A611B7859903C61EC7FD4574944157223E9E7796413DD6E2A66EAEAC7A"
+    },
+    {
+        "file":  "daylight.hdr",
+        "bytes":  1628718,
+        "sha256":  "67964EEC8E1EEE3DB82B585FB11740437A7964048BCA7CF9BC1BA7E42022CB8F"
+    },
+    {
+        "file":  "lounge.glb",
+        "bytes":  4125648,
+        "sha256":  "F0AF2A2B102D28D540236306AE19F8FB36842DF76BD38CF76F063F9BD2853399"
+    },
+    {
+        "file":  "plant\\plant.gltf",
+        "bytes":  7969,
+        "sha256":  "23B30294407684B02F14800D6685BD8938DA5D2111E17753AC8DD3C37D8C88A0"
+    },
+    {
+        "file":  "plant\\potted_plant_01.bin",
+        "bytes":  5345188,
+        "sha256":  "A8DD1F7CE75F50DC25BBEDC20809DA02EE4193815C155B883A329925FA5548F7"
+    },
+    {
+        "file":  "plant\\textures\\potted_plant_01_leaves_diff_1k.jpg",
+        "bytes":  124730,
+        "sha256":  "B73891A0A606E139D0FCDD9E6FE503CD1210BE3FC9C55FBD033941288231CCAA"
+    },
+    {
+        "file":  "plant\\textures\\potted_plant_01_leaves_nor_gl_1k.jpg",
+        "bytes":  177105,
+        "sha256":  "2FAA756E0EE2B8341C752B283B93599157BF56F4083A9F61B825CDFA0C7138FF"
+    },
+    {
+        "file":  "plant\\textures\\potted_plant_01_leaves_rough_1k.jpg",
+        "bytes":  91706,
+        "sha256":  "765E3BD1BFDAD39DD0D1CD755EAFD1F9F1D46CBBB6013988CBFD1197DE27A1F9"
+    },
+    {
+        "file":  "plant\\textures\\potted_plant_01_pot_diff_1k.jpg",
+        "bytes":  204900,
+        "sha256":  "51C9D80E8ABE585BD3DBCEBE7CBA1D3ED1A22B137C7CB66BAF0E462C08DCA312"
+    },
+    {
+        "file":  "plant\\textures\\potted_plant_01_pot_nor_gl_1k.jpg",
+        "bytes":  200349,
+        "sha256":  "EC02E51751E0822D229D48BEA1373B06E2675C3725FF04FD1F87AC516719E620"
+    },
+    {
+        "file":  "plant\\textures\\potted_plant_01_pot_rough_1k.jpg",
+        "bytes":  173192,
+        "sha256":  "1256199FE3A88A0534BCD4C8BF141CFA9A28B68FCE3F286193D0713796FD8561"
+    }
+]
