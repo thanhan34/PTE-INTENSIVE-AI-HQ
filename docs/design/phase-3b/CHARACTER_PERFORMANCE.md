@@ -1,0 +1,7 @@
+# Phase 3B measurement status
+
+No premium asset was accepted; **one premium, mixed six and six-premium stress results are all not measured**. No FPS claim. Running the existing six temporary figures would not answer those questions.
+
+Local binary inventory: temporary PTE002 close GLB = 457,120 bytes / 12,355 triangles; low = 102,452 bytes / 2,585 triangles. Both contain 11 joints, zero embedded images and zero morph targets. For the historical Intel UHD C+ entrance baseline see `../phase-2r/PERFORMANCE_COMPARISON.md` (three High 1280×720 samples: 6.1/12.2/12.3 ms median/p95/p99).
+
+After source acceptance, compare the same four 1.5 s movement segments in three runs with fixed DPR/preset and a verified physical renderer. Add a portrait blink/viseme loop and workstation/meeting paths; report skin/material draws, triangles, bone and morph counts, decoded texture estimates vs transfer, load time and frame intervals. Run one premium in an isolated studio, one premium plus the other five **unchanged** in campus, and six anonymous mesh instances in an isolated stress scene with separate mixers; no extra employee IDs. Measure close vs distant updates and LOD hysteresis. Report adverse results, not only the best case.

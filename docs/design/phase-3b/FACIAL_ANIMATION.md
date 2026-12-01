@@ -1,0 +1,7 @@
+# PTE002 facial capability record
+
+No premium channels are implemented. Both checked-in PTE002 GLBs and both evaluated third-party binaries have zero glTF morph targets. The existing optional Three.js morph setter cannot create a missing shape. A head turn is not eye tracking, and a talking hand gesture is not lip-sync.
+
+For the next candidate, require offline neutral, left/right blink, left/right smile, jaw open, lip closure and A/I/U/E/O pose tests. Map actual mesh/target names into semantic channels; separate left/right eye aim from neck rotation. Test composed smiles and blinks, asymmetric weights, jaw/lip limits and return to neutral. Keep gaze aimed toward the CEO during a labeled local conversation and relax back to desk direction at its end. Bake or supply missing shapes; never silently route a missing viseme to an unrelated expression. Close LOD only for fine facial deformation; verify neutral restoration when switching LOD.
+
+Vietnamese speech evaluation is a future silent timing fixture covering bilabial closure, spread, rounding and jaw opening; vowel names alone do not solve coarticulation or timing. No TTS, audio capture, voice service, emotion inference or execution-state linkage.

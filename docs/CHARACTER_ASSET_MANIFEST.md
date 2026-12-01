@@ -1,3 +1,7 @@
+# Phase 3B sourcing review
+
+No new distributable character asset or license. Harper and the Vinish GLB were inspected outside the project; neither was modified or shipped. See `design/phase-3b/ASSET_PIPELINE_REVIEW.md` for publisher sources, commercial conditions, exact file hashes and rejection reasons. All runtime entries below remain temporary.
+
 # Character assets — temporary studies
 
 **Source URL for every row:** `repo:/scripts/build-characters.mjs` (original local source; no external download). **Attribution:** PTE Intensive AI HQ project-generated character studies. **Usage:** bundled local HQ demo and regeneration from project source; no third-party artwork or likeness rights asserted, no new public redistribution license granted. Generator uses the installed Three.js MIT exporter/geometry utilities (`node_modules/three/LICENSE`). No purchases, commercial game content, portraits, reference photos or paid services.

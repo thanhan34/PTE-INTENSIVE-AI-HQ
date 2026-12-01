@@ -1,0 +1,7 @@
+# PTE002 — prototype gate: not integrated
+
+Branch `feature/premium-digital-humans`, base and rollback `rollback/pre-phase-3b` = `438544d`. Evaluation only. Neither inspected external binary qualified. No public assets, inspection route, rig code, registry entries, CEO inputs or operating-system integrations changed. Existing PTE002 is still the temporary character, not an accepted prototype.
+
+Recommended next deliverable: an editable Blender/MPFB source using individually cleared assets, plus a neutral-light 360° face/body study of Khánh Linh. Alternatively supply an owned rigged GLB with license documentation covering web delivery, hair, garments, maps and motion. Do not buy Human Generator without both CEO authorization and vendor web-delivery clarification. After art approval, retarget and fit at the existing workstation, build the development-only inspection studio and perform the acceptance recordings. No placeholder images or historical Stage C+ recordings are submitted as Phase 3B evidence.
+
+To review the unchanged campus, switch to `feature/tesla-inspired-headquarters` or inspect `rollback/pre-phase-3b` in a separate worktree. No rollback of a database or deployment is needed.
