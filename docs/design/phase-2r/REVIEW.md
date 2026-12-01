@@ -1,0 +1,56 @@
+# 2R / A — Architectural concept review
+
+**Decision requested:** choose one layout for a three-area prototype. No architecture or assets are installed by this review. Open `concept-board.svg` for three original circulation diagrams; orange marks walking routes, not partitions or material coverage. Numbers are program keys, not replacement IDs.
+
+## Why the previous office reads as a miniature
+
+The actual Phase 4B office capture shows the entire floor balanced on an isolated dark slab. From the high oblique camera, all eight modules have nearly the same width, back wall and sign. The desk pattern and marble veining are legible earlier than a person or a view through the building. A recolor would leave that hierarchy intact. Keep the dark application controls outside the canvas; change what the visitor sees *inside* it. Lead with an eye-level view in which a person, a doorway and a distant tree establish scale.
+
+## Three different buildings
+
+| | Arrival → signature view | Organization and consequence |
+|---|---|---|
+| **A · Sảnh công nghiệp / Daylight Hall** — 72 × 32 m envelope | Enter under a low aluminum canopy. The ceiling rises from 3.2 to 9 m; north-facing roof monitors light a continuous working floor. The founder's suite overlooks the forecourt behind one quiet glass screen. | A straight 4 m indoor street connects reception, a shared project bench and the laboratories. Boardroom and coffee terrace sit opposite the executive suite; command and data occupy the service end. Strongest industrial scale and easiest three-area prototype. Risk: a long repetitive tunnel. Break the axis with a transverse garden view, a deep reveal at the CEO suite, and three different bay lengths. |
+| **B · Vườn ánh sáng / Courtyard Institute** — 54 × 48 m envelope | Arrive at the short side of a planted court. See the open studio across trees and the founder's private meeting alcove through a shaded corner window, rather than looking down a corridor. | Two paths around the court separate visitor arrivals from technical servicing. Research and engineering share the east wing; boardroom and lounge open to the return walk. Best daylight landmark and executive privacy. Risk: foliage and overlapping glass strain fill rate; use opaque spandrels and break the line of sight through successive panes. |
+| **C · Ba cánh xưởng / Studio Exchange** — 64 × 44 m envelope | Three offset roof sections meet above a shared project floor. From reception a visitor sees the creative studio at an angle, not an array of desks. The founder's suite terminates the quiet wing. | A compact junction serves executive/boardroom, creative/work, and technical/service wings. Command and data have an independent back route. Best phased growth: extend one wing without changing the other two. Risk: ambiguous navigation and obstructed cameras at the junction. Use a roof lantern as a landmark and test turning paths before adding furniture. |
+
+**Recommendation: A** for the requested industrial ambition. Choose B instead if the calm of the executive suite and views onto landscaping matter more than the scale of the working hall. C is the expansion-first choice. Reserve a service core next to each option's technical wing, keep floor IDs distinct from room IDs and leave the core closed; no stairs, elevators or second-floor simulation in the prototype.
+
+## Art direction at human scale
+
+- Aim for 70% warm white, silver and light concrete; 20% graphite, glass and black; at most 10% PTE orange. Judge *visible area in eye-level views*, not number of materials. Restrict orange to reception lettering returns, a door reveal and localized wayfinding. Do not outline every bay with light.
+- Polished concrete with saw cuts and soft sheen, not mirrored marble. Give aluminum a brushing direction, folded edges and narrow shadow reveals. Pair clear perimeter glazing with frit or satin bands only where privacy calls for them. Show sky, planted foreground and distant ground through windows; a photographic backdrop is not a substitute for nearby geometry.
+- CEO composition: offset a 2.6 m cantilever desk from the panoramic window so the person is not silhouetted. Use a shallow brushed-metal **AN ĐOÀN — FOUNDER & CEO** plate, a single illuminated PTE Intensive wordmark, a recessed management wall labeled demonstration, a two-chair visitor setting, and concealed wall-wash lighting. Ordinary workstations get none of these gestures. Keep door labels at approach scale; no wall-sized room titles.
+- Full-height glass does not mean all-glass rooms. Solid acoustic cores hide services; overhead baffles group desks without walls. Use a studio pin-up rail, research sample counter, engineering test bench, boardroom table and coffee bar to distinguish programs by use.
+- Camera brief: first shot at 1.65 m, perspective with upright verticals and moderate field of view; no default dollhouse cutaway. Provide roof-on exterior overview and selectively roof-off orthographic plan. First-person uses collision-checked eye paths; third-person preserves CEO controls and pulls the camera forward before a wall. Room focus follows safe camera waypoints rather than interpolating through glass; reduced-motion cuts, fullscreen and 2D fallback remain available.
+
+## Reference desk (look only; no images or branded designs imported)
+
+Tesla's **Gigafactory Berlin – General Assembly** photo (investor update, p. 20): study the overhead datum and long human-scale sightline, not machinery, signage or the floor plan. Tesla's **Gigafactory Berlin – Exterior** photo (investor update, p. 15): study the relation between a long facade and its landscape, not its elevation. Sources: `https://ir.tesla.com/_flysystem/s3/sec/000156459022002476/tsla-8k_20220126-gen.pdf#page=20` and `https://ir.tesla.com/_flysystem/s3/sec/000156459022034639/tsla-8k_20221019-gen.pdf#page=15`. Original concept diagrams are drawn specifically for PTE, not traced. Lighting reference: Poly Haven **Cloud Layers**, by Greg Zaal (`https://polyhaven.com/a/cloud_layers`); test the neutral daylight and specular response, not the stock horizon as a campus facade.
+
+## Sourcing and quality gate
+
+1. Author an original Blender shell, roof-monitor section, curtain-wall corner, reception counter and executive desk. Deliver editable source plus metre-scaled GLB/glTF with sensible pivots, UVs, bevels and collision proxies. Use repeated geometry for mullions and baffles, not repeated room kits. Commission nothing without approval.
+2. Select a daylight HDRI and concrete PBR set from free CC0 releases. Poly Haven's asset license is `https://polyhaven.com/license`; photographs in design references are **not** covered. Professional seating is a sourcing task, not a promised asset: require a per-file redistribution license, no recognizable proprietary product, convincing upholstery seams and a convincing side silhouette. If none passes, model an original chair or leave the prototype explicitly incomplete. No production-ready furniture kit or Blender authoring session was verified here.
+3. Before import log author, original URL, license evidence, allowed redistribution, modifications, bytes and texture dimensions. Review at eye height next to the existing rig and at 1080p under grazing light. Reject baked directional shadows in albedo, visible seams, wrong chair/desk height, clipped bodies, and missing LODs. Export local-only resources, KTX2 textures with tested decoding, instanced repeated parts and explicit LODs. Bake AO and indirect light to a second UV set; use contact shadows only where needed. Test tone mapping against white surfaces and highlight retention; reserve reflection probes for hero materials. No remote CDN dependencies.
+
+## Migration contract — later, not now
+
+Reuse R3F demand rendering, quality/fallback UI, room focus intent, GLB loader path, rig/LOD and animation code, employee profiles, 2D directory, CEO input and seat reservations. **Do not reuse** the 8.24 × 6.34 m module, `seatX` symmetry, baked grid extent or the old room wall/desk blockers. Establish one floor-local authoring origin and export walkable polygons, door portals, chair docks, camera waypoints and seated sockets from the same file as the visible shell. Test that closed glass is impassable even when transparent.
+
+Retain `ceo`, `executive` (PTE001/002), `marketing` (PTE003/004), `academic` (PTE005), `technology` (PTE006), `conference`, `lounge`, `data`. Add `reception`, `open-workspace`, `command` without moving assigned desks into a generic registry. The open workspace is shared project space. Keep `PTE001`–`PTE006`, `character-socket:PTE00x`, `CEO`, `visitor`, `coffee`, `door:<room>`, `meeting0`–`meeting7`. Use every existing destination in a walking test; assert collision clearance, paired seating and unique occupancy. No AI execution controls an avatar, and no runtime, budgets, memory, security or routes are in the redesign scope.
+
+## Performance and approval gates
+
+Historical populated overview: 163 calls, 81,786 triangles at 1152 × 530, 6.278 s to populated view once, zero extra frames in a 1.8 s settled sample. Historical six-person demonstration: 189 frames in 41.278 s on SwiftShader. These are baselines, not hardware results. Proposed Stage B ceilings below are **budgets, not measurements**; count all visible geometry including people and shadow passes. Estimated resident texture bytes include mip chains, shadow targets and environment probes; record render targets separately.
+
+| Preset | Draw calls / visible triangles | Texture budget | Treatment |
+|---|---|---|---|
+| Low | 160 / 180k | 64 MiB | 1K atlas, baked shadows, static environment |
+| Medium | 220 / 350k | 128 MiB | 2K hero set, contact bake, probe reflections |
+| High | 320 / 650k | 224 MiB | selected contact shadows, directional shadow, higher hero LOD |
+| Ultra | 450 / 1M | 384 MiB | opt-in hero textures and localized higher-resolution reflections |
+
+Target ≤8 MiB critical transfer and ≤5 s to navigable lobby on a recorded cold 25 Mbps connection; defer hero assets outside the first view. Log first frame and fully populated milestones separately. At 1920 × 1080 record CSS size, internal drawing buffer, DPR, GPU, browser, cold/warm transfer, p50/p95 frame time during a fixed 30 s walkthrough and the six-rig meeting. Target ≤33 ms p95 on a nominated physical desktop at High and zero new frames over 2 s after settling. Do not compare software FPS to that target. If unavailable, mark physical-GPU acceptance pending.
+
+**Stage B only after design approval:** submit true browser captures of reception entry, CEO desk and open workspace at eye height, plus an orthographic plan with a scale bar, preferably 1920 × 1080. Compare the new entry shot against the old capture and test: legible human scale before signage; three distinct destinations in one continuous walk; readable CEO plate at seated distance; white surfaces that retain detail; no wall clipping; profiles, fallback and CEO movement intact. Report asset gaps and measured costs. Stop for a separate prototype-quality decision before constructing the other eight areas.
