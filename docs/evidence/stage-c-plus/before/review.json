@@ -1,0 +1,54 @@
+{
+  "routes": {
+    "overview": 200,
+    "employees": 200,
+    "departments": 200,
+    "tasks": 200,
+    "meetings": 200,
+    "knowledge": 200,
+    "approvals": 200,
+    "models": 200,
+    "budget": 200,
+    "audit": 200,
+    "settings": 200,
+    "office": 200,
+    "ceo": 403,
+    "operations": 403
+  },
+  "errors": [],
+  "status": {
+    "mode": "mock",
+    "clerk": {
+      "enabled": false,
+      "configured": false
+    },
+    "firebase": {
+      "enabled": false,
+      "configured": false
+    }
+  },
+  "readyMs": 2638,
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "samples": 533,
+  "p50": 12.099999999998545,
+  "p95": 18.200000000000728,
+  "scene": {
+    "engine": "three.js r183",
+    "ready": "1",
+    "mode": "first",
+    "pos": "0.00,23.90",
+    "yaw": "0.000",
+    "height": "0.000",
+    "floor": "1",
+    "car": "0.000",
+    "door": "0",
+    "meeting": "0",
+    "calls": "176",
+    "tris": "1074398"
+  },
+  "assetBytes": 12756106
+}

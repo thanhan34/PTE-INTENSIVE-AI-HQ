@@ -1,0 +1,18 @@
+{
+  "before": "6.00,-19.09",
+  "during": "2.80,-24.00",
+  "stored": {
+    "preset": 1,
+    "resolution": 0.8,
+    "texture": 2,
+    "shadow": 1024,
+    "reflection": 1,
+    "distance": 90,
+    "animation": 18,
+    "ao": true,
+    "post": false,
+    "aa": true,
+    "lod": false
+  },
+  "errors": []
+}
