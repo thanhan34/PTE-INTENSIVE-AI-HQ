@@ -1,0 +1,13 @@
+import {canWalk} from './daylight';import type {Actor} from './character-demo';import {employees} from '@hq/domain';
+export type Mode='first'|'third'|'manage';export const areas={entry:'Tiền sảnh ngoài',street:'Đường nội bộ',lobby:'Sảnh tiếp đón',suite:'Văn phòng CEO',workspace:'Không gian làm việc'};
+export function area(x:number,z:number){return z>14?'entry':x< -2&&z< -3?'suite':x>4&&z<2?'workspace':x< -2?'lobby':'street'}
+export const anchors=[[6.7,-2.86],[9.3,-2.86],[6.7,-7.86],[9.3,-7.86],[4,5],[7,4]];
+export function people():Actor[]{return employees.map((e,i)=>({id:e.id,x:anchors[i][0],z:anchors[i][1],yaw:i<4?Math.PI:0,state:i<4?'seated':'standing',at:i<4?e.id:'',clock:0,perform:0}))}
+export const gates=[{x:0,z:14,width:4},{x:-6,z:-3,width:2}];
+export function clearAt(x:number,z:number,open:number[]){if(!canWalk(x,z))return false;for(const c of [-12,12])for(const r of [-11,0,11])if(Math.abs(x-c)<.51&&Math.abs(z-r)<.55)return false;
+ if(Math.hypot(x+10.6,z-5.8)<.74||anchors.some(p=>Math.hypot(x-p[0],z-p[1])<.54))return false;
+ return gates.every((g,i)=>Math.abs(z-g.z)>.38||Math.abs(x-g.x)>g.width*.5+.3||Math.abs(x-g.x)+.28<g.width*.5*open[i])}
+export class Walker{x=0;z=19;y=.01;vy=0;vx=0;vz=0;yaw=0;pitch=0;doors=[0,0];
+ step(dt:number,forward:number,side:number,sprint:boolean,speed:number){let t=Math.min(.35,Math.max(0,dt));while(t>0){const h=Math.min(t,1/90);t-=h;for(let i=0;i<2;i++){const g=gates[i],target=Math.abs(this.x-g.x)<g.width/2+1&&Math.abs(this.z-g.z)<2.8?1:0;this.doors[i]+=Math.sign(target-this.doors[i])*Math.min(Math.abs(target-this.doors[i]),h*1.9)}const s=speed*(sprint?1.65:1)/Math.max(1,Math.hypot(forward,side)),a=1-Math.exp(-10*h);this.vx+=((Math.cos(this.yaw)*side-Math.sin(this.yaw)*forward)*s-this.vx)*a;this.vz+=((-Math.cos(this.yaw)*forward-Math.sin(this.yaw)*side)*s-this.vz)*a;if(clearAt(this.x+this.vx*h,this.z,this.doors))this.x+=this.vx*h;else this.vx=0;if(clearAt(this.x,this.z+this.vz*h,this.doors))this.z+=this.vz*h;else this.vz=0;this.vy-=9.81*h;this.y+=this.vy*h;if(this.y<=.01){this.y=.01;this.vy=0}}}
+}
+export function nearby(p:Walker){const pts=[...employees.map((e,i)=>({id:e.id,name:e.name,x:anchors[i][0],z:anchors[i][1]})),{id:'desk',name:'Bàn làm việc của An Đoàn',x:-7.8,z:-9.5},{id:'counter',name:'Quầy tiếp đón',x:-7,z:6.8}];return pts.filter(t=>Math.hypot(t.x-p.x,t.z-p.z)<2.25).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0]}

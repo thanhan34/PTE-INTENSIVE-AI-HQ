@@ -1,0 +1,114 @@
+{
+  "size": [
+    960,
+    540
+  ],
+  "renderer": "SwiftShader",
+  "marks": [
+    {
+      "label": "Outside; pointer locked",
+      "seconds": 4.777,
+      "engine": "three.js r183",
+      "ready": "1",
+      "mode": "first",
+      "pos": "0.00,19.00",
+      "yaw": "0.000",
+      "area": "entry",
+      "door": "0,0",
+      "calls": "81",
+      "tris": "507144"
+    },
+    {
+      "label": "Entered through sliding doors",
+      "seconds": 9.955,
+      "engine": "three.js r183",
+      "ready": "1",
+      "mode": "first",
+      "pos": "0.00,8.37",
+      "yaw": "0.000",
+      "area": "street",
+      "door": "0,0",
+      "calls": "63",
+      "tris": "307850"
+    },
+    {
+      "label": "Looking at reception",
+      "seconds": 13.657,
+      "engine": "three.js r183",
+      "ready": "1",
+      "mode": "first",
+      "pos": "0.00,8.05",
+      "yaw": "1.140",
+      "area": "street",
+      "door": "0,0",
+      "calls": "45",
+      "tris": "251066"
+    },
+    {
+      "label": "Walked around the east end of reception and its backing wall",
+      "seconds": 19.573,
+      "engine": "three.js r183",
+      "ready": "1",
+      "mode": "first",
+      "pos": "-2.38,-0.15",
+      "yaw": "-0.000",
+      "area": "lobby",
+      "door": "0,0",
+      "calls": "41",
+      "tris": "170401"
+    },
+    {
+      "label": "Crossed founder suite doorway",
+      "seconds": 23.334,
+      "engine": "three.js r183",
+      "ready": "1",
+      "mode": "first",
+      "pos": "-6.53,-6.55",
+      "yaw": "-0.000",
+      "area": "suite",
+      "door": "0,0.12342444453504378",
+      "calls": "22",
+      "tris": "51740"
+    },
+    {
+      "label": "Human CEO third person",
+      "seconds": 25.868,
+      "engine": "three.js r183",
+      "ready": "1",
+      "mode": "third",
+      "pos": "-6.53,-6.57",
+      "yaw": "0.379",
+      "area": "suite",
+      "door": "0,0",
+      "calls": "35",
+      "tris": "134246"
+    },
+    {
+      "label": "CEO moved on keyboard input",
+      "seconds": 27.672,
+      "engine": "three.js r183",
+      "ready": "1",
+      "mode": "third",
+      "pos": "-7.89,-9.39",
+      "yaw": "0.379",
+      "area": "suite",
+      "door": "0,0",
+      "calls": "26",
+      "tris": "94134"
+    },
+    {
+      "label": "Management orbit and zoom",
+      "seconds": 39.934,
+      "engine": "three.js r183",
+      "ready": "1",
+      "mode": "manage",
+      "pos": "-7.89,-9.39",
+      "yaw": "0.379",
+      "area": "suite",
+      "door": "0,0",
+      "calls": "78",
+      "tris": "507930"
+    }
+  ],
+  "errors": []
+}

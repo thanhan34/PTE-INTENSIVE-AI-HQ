@@ -1,0 +1,13 @@
+{
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "depthBits": 24,
+  "depthTest": true,
+  "resolution": [
+    1280,
+    720
+  ],
+  "activeWallMs": 6047,
+  "samples": 611,
+  "p50RafMs": 12.099999999999454,
+  "p95RafMs": 12.200000000000728
+}
