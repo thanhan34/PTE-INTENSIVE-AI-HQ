@@ -1,0 +1,5 @@
+# Navigation
+
+Player motion is substepped, resolves horizontal axes separately and tests support and expanded furniture footprints. The stair has 25 visible risers and a continuous walking height from 0 to 4.5 m over 10 m. The upper atrium void has no support. Elevator travel is 1.5 m/s: approach the rear opening, press E at the landing to call an absent car, enter, and press E again to ride. Movement input is suspended while riding. Recovery and return-home are explicit human commands.
+
+Meeting actors use a four-neighbor metre grid with midpoint collision tests and stair height transitions. Jobs execute sequentially; remaining actors and occupied seats constrain the search. Failed routes return null rather than moving an actor through the obstacle. This is not arbitrary-mesh navigation or full rigid-body physics. `campus.test.ts` covers stair traversal in both directions, voids, furniture, partitions, lift travel, occupied meeting claims and unreachable destinations.

@@ -1,0 +1,5 @@
+# Campus interactions
+
+Pointer lock gates immersive input. Nearby targets are sorted by distance within 2.35 m horizontally and 0.55 m vertically. E opens the closest target, not a global menu. The elevator has stricter boarding checks. V changes perspective without relocating the player. M enters management; the controls below the scene restore immersive mode. Speed and look sensitivity are adjustable.
+
+Employee interaction reuses the existing profile and its private chat panel. Poses and boardroom movement are explicit local demonstrations. The CEO and lounge desk panels offer sitting; the CEO desk links to the existing dashboard. The command panel reads `/api/status` on open; failed verification stays unverified. Registry size is not worker activity. Tokens, costs, department performance, approvals and worker health have no live feed here. No execution endpoint is called by these spatial triggers.

@@ -6,3 +6,5 @@
 4. **Phase 4A — local mock runtime only.** Six role contracts, deterministic providers/tools, scoped retrieval, budget controls, audit and labeled office projections. Premium replacement character assets and hardware-GPU acceptance remain separate pending visual work.
    **Phase 4B — local development readiness gate.** Private CEO chat, Firestore emulator acceptance, transaction ledger and disabled paid adapter. Real-session checks, isolated cloud review and explicit first-spend approval are outstanding. Phase 5 is not authorized.
 5. **Separate deployment gate.** Only after security and operational acceptance: review Hostinger VPS hardening, TLS, secrets, backups, monitoring and the target domain. Deployment must be manual and explicitly authorized.
+## Stage C — two-storey local review candidate
+Navigation, employee demonstration, command panel, management cutaways and acceptance evidence are in docs/design/phase-2r/STAGE_C.md. Feature and aesthetic acceptance are pending. Premium digital humans remain Phase 3B. No change to Phase 4B execution gates; Phase 5 has not started.

@@ -12,3 +12,5 @@ No purchased assets, downloaded meshes, commercial game art, custom web fonts, o
 | Future GLB slot | Unused; require source, license, exact file size and approval before adding an asset | 0 | Local self-contained `/office-assets/*.glb` only |
 
 Limitations: architectural study rather than photorealistic scanned materials. Transparent panes approximate glass without refraction; no animated people, skyline assets or baking pipeline. Portrait softboxes are decorative. No file is fetched from a third-party asset service.
+## Stage C campus
+No new third-party assets. The architectural extension, stair, car, partitions, racks, displays, tables and panel typography are original runtime geometry. Reused local HDR, concrete maps, chair GLB and plant GLTF: see docs/design/phase-2r/stage-b-assets.json for file hashes and STAGE_B.md for attribution. Logo is the unmodified local copy of images/4.png. Temporary employee and CEO rigs remain covered by CHARACTER_ASSET_MANIFEST.md. Alternatives to procedural furnishings are commissioned executive furniture or verified licensed models, subject to a separate approval; nothing purchased.
