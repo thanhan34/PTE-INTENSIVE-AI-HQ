@@ -23,3 +23,29 @@ Branch `feature/premium-digital-humans`, base and rollback `rollback/pre-phase-3
 Recommended next deliverable: an editable Blender/MPFB source using individually cleared assets, plus a neutral-light 360° face/body study of Khánh Linh. Alternatively supply an owned rigged GLB with license documentation covering web delivery, hair, garments, maps and motion. Do not buy Human Generator without both CEO authorization and vendor web-delivery clarification. After art approval, retarget and fit at the existing workstation, build the development-only inspection studio and perform the acceptance recordings. No placeholder images or historical Stage C+ recordings are submitted as Phase 3B evidence.
 
 To review the unchanged campus, switch to `feature/tesla-inspired-headquarters` or inspect `rollback/pre-phase-3b` in a separate worktree. No rollback of a database or deployment is needed.
+## Recovery: installed Windows MSI — actual evidence and IT handoff
+
+Found Blender 5.3.0 registered to Blender Foundation in Program Files. No Store Blender package reported for the current user. Downloaded MSI already present, Authenticode Valid; SHA-256 `3ff4ec8a488be1148aa2bdb2cb229be21b8050e75931da617934cac254dd726c` matched the official `https://download.blender.org/release/Blender5.3/blender-5.3.0.sha256`. Installed `blender.exe` signature Valid, Blender Foundation. No additional installer was downloaded or run.
+
+One version probe: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe --version` exited `0xC0E90002`, no version text. Code Integrity Operational 3077 identifies installed `python313.dll`, `opencolorio_2_5.dll` and `swscale-9.dll`. Registry `VerifiedAndReputablePolicyState=1`; policy GUID `{0283ac0f-fff1-49ae-ada1-8a933130cad6}` is Microsoft's inbox **VerifiedAndReputableDesktop (Smart App Control On)**. Example event record IDs 615644, 615649, 615654. This identifies the policy behind these denials, not the organization's management/enrollment status. Local Authenticode reported NotSigned for the Python and OpenColorIO DLLs. No security setting changed. Microsoft reference: https://learn.microsoft.com/en-us/windows/security/application-security/application-control/windows-defender-application-control/operations/inbox-wdac-policies
+
+IT: use Event Viewer > Applications and Services Logs > Microsoft > Windows > CodeIntegrity > Operational; filter 3077 for the installed Blender path and correlate the Policy ID. First nominate an existing approved Windows or Linux graphics workstation with an authorized Blender/MPFB workflow; an already approved remote graphics desktop is equivalent if project transfer is permitted. Do not provision paid cloud hardware. If local installation is preferred, confirm the official Blender Microsoft Store package is permitted in your software catalog, verify publisher/package version, then obtain approval before installing; Store availability is not evidence this machine permits execution. Reinstalling the same MSI or downloading more ZIP versions is not recommended. MPFB declares Blender >=4.2; 4.5 LTS is a candidate on an approved host, not proven working on this host. See https://docs.blender.org/manual/en/dev/getting_started/installing/windows.html and https://static.makehumancommunity.org/mpfb/docs/getting_started.html.
+
+Acceptance sequence on that host: record `blender --version`; then `blender -b --python-exit-code 1 --python-expr "import bpy,sys; print(bpy.app.version_string,sys.version); print(bpy.ops.export_scene.gltf.get_rna_type().identifier)"`. Enable the approved MPFB extension and verify registered operators and asset paths; generate one basic MPFB mesh, export GLB and re-import into an empty scene, verify nonempty geometry/materials and render a neutral test frame. Archive output and image before authoring PTE002. Only the first version test was attempted on this installation; all subsequent tests remain gated, not passed. No approved alternate host was supplied. Existing employee models unchanged.
+
+## Microsoft Store recovery — working environment; visual approval pending
+
+The current user already had `BlenderFoundation.Blender_5.3.0.0_x64__ppwjx1n5r4v9t` registered. AppX reports Store signature and OK status; manifest publisher display name: Blender Foundation. No new installation or policy change. Start-menu AUMID `BlenderFoundation.Blender_ppwjx1n5r4v9t!BLENDER` launched the GUI (AppModel-Runtime event 201, record 12447). Direct shell execution beneath WindowsApps was denied; use the manifest-declared `blender-launcher.exe` execution alias instead. SAC state read 1 before and after. The MSI is not the tested host.
+
+From the repository root, with the staged core pack extracted in `%TEMP%\pte002-tools\core` and MPFB 2.0.18 in `profile\extensions\user_default\mpfb` under the same staging directory:
+
+```powershell
+$env:BLENDER_USER_RESOURCES = "$env:TEMP\pte002-tools\profile"
+$launcher = "$env:LOCALAPPDATA\Microsoft\WindowsApps\blender-launcher.exe"
+$script = (Resolve-Path tools/character-pipeline/store_review.py).Path
+& $launcher -b --factory-startup --python-exit-code 1 --python $script
+# Wait for a fresh environment.json ending in studio render complete before authoring.
+& $launcher -b --factory-startup --python-exit-code 1 --python $script -- --portrait
+```
+
+Evidence: `docs/evidence/phase-3b/khanh-linh/` contains captured version output, two execution reports, and neutral Cycles frames. `assets/characters/pte002/` holds the packed editable source and standalone GLB. `source-front.png` is the evaluated pre-export mesh; `front.png` is the re-import. Their materials, face and silhouette visually agree. The bob is jaw-length and obscures one eye; it is not yet the shoulder-length, clear-profile style in the character bible. Do not treat this prototype as approved. No integration, animation, LOD, or deployment.

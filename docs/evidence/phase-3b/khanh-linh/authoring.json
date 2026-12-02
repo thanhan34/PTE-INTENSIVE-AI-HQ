@@ -1,0 +1,23 @@
+{
+  "blender": "5.3.0",
+  "python": "3.13.13",
+  "background": true,
+  "completed": [
+    "MPFB registered",
+    "human mesh generated",
+    "CC0 skin loaded",
+    "wardrobe, eyes, brows, lashes and hair fitted",
+    "GLB exported",
+    "GLB re-imported",
+    "studio render complete"
+  ],
+  "mpfb": [
+    2,
+    0,
+    18
+  ],
+  "height_m": 1.397417664527893,
+  "glb_bytes": 14633724,
+  "meshes": 7,
+  "triangles": 35548
+}
