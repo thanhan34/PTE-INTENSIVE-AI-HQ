@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>PTE002 · isolated material review</title>
+<style>body{margin:0;background:#20272b}canvas{display:block;width:min(100vw,100vh);height:min(100vw,100vh)}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js"}}</script>
+<canvas aria-label="Khánh Linh local character review"></canvas><script type="module">
+import * as T from 'three';import {GLTFLoader} from '/three/examples/jsm/loaders/GLTFLoader.js';
+const canvas=document.querySelector('canvas'),r=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});r.setSize(640,640,false);r.toneMapping=T.ACESFilmicToneMapping;
+const s=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.01,12),h=new T.HemisphereLight(0xffffff,0x736557,1.5);s.add(h);
+const lights=[[-2,3,3],[2,2,2],[1,3,-2]].map(x=>{let l=new T.DirectionalLight();l.position.set(...x);s.add(l);return l});
+const gltf=await new GLTFLoader().loadAsync('/'+(location.search==='?before'?'before':'after')+'.glb');s.add(gltf.scene);
+window.view=(a=0,body=false,day=false)=>{let half=body?.82:.1975,y=body?.695:1.252;cam.left=cam.bottom=-half;cam.right=cam.top=half;cam.updateProjectionMatrix();cam.position.set(3*Math.sin(a),y+.015,.025+3*Math.cos(a));cam.lookAt(0,y,.025);s.background=new T.Color(day?0xbab2a7:0x55595c);h.color.set(day?0xdceaff:0xffffff);[2.4,1,.8].forEach((v,i)=>{lights[i].intensity=v;lights[i].color.set(day?[0xffddae,0xdbeaff,0xffe8c4][i]:0xffffff)});r.render(s,cam)};
+window.view();window.review={version:T.REVISION,materials:gltf.parser.json.materials.length,images:gltf.parser.json.images.length};
+let angle=0;canvas.onpointermove=e=>{if(e.buttons===1)window.view(angle+=e.movementX*.015)};
+</script></html>

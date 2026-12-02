@@ -59,3 +59,5 @@ A: centered, straighter shoulder-length cut. B: offset part, layered tips and so
 All three imported with 7 meshes, 43,506 triangles (+7,958 versus 35,548), 9 embedded images, 8 materials and 13,332,652 bytes each (original 14,633,724 bytes). Mesh validation, material slot checks and texture decoding passed. Hair alone received shape edits, smooth subdivision, black tint with retained source alpha, and roughness/specular changes. No change to runtime assets.
 
 Rebuild with the registered Store launcher and the same isolated MPFB profile as above. Run `-b --factory-startup --python <absolute-path-to-hair_review.py> -- A`, then B and C. After all reports complete, run `tools/character-pipeline/hair_board.ps1` to assemble the board from the 18 saved frames.
+
+Revision 03: CEO selected B as direction only. See docs/evidence/phase-3b/khanh-linh/revision-03/README.md for the isolated Blender/browser review, comparison and turntable. Final character approval pending.
