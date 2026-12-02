@@ -1,0 +1,27 @@
+{
+  "variant": "A",
+  "meshes": 7,
+  "triangles": 43506,
+  "delta": 7958,
+  "bytes": 13332652,
+  "embedded_images": 9,
+  "materials": [
+    "Human.long01",
+    "Human.body",
+    "Human.eyebrow006",
+    "Human.eyelashes01",
+    "Human.female_elegantsuit01",
+    "Ivory cotton blouse",
+    "Human.high-poly",
+    "Human.shoes02"
+  ],
+  "unchanged_evaluated_geometry": {
+    "Human": "54a3ca4a185c6ebcb7d6fd7a6ca6f729cbb0500bdb66884875ffde9de3a01332",
+    "Human.high-poly": "4cb8e4af2d69d0dbbfc9b71b8f0125174e08dcc4e5fbba3028fef6f5e9517ec6",
+    "Human.eyebrow006": "022a0ccbd65bbb4a8b05b2e98065a054b00cb4cc659cddaa8b9f6bd2f10ccd84",
+    "Human.eyelashes01": "51a81004243699c3e9a90d97056f0a16d4d3165f37bf62e797eb8dd8036aaff0",
+    "Human.female_elegantsuit01": "53e94779ffb0a57e4e29f7045699d528c498399a30b23ca5d67d3d83939043b0",
+    "Human.shoes02": "f94d27c5a1a2bb4b591ec03f5ac9f501f8317fdce51952626aa6c5d5ed4c69f2"
+  },
+  "glb_sha256": "3d1b50d7fe546616a9a0c79f719d221cfc690b49e4b77164b61009a60e447599"
+}

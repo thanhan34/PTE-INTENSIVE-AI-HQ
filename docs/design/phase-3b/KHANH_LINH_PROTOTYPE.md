@@ -49,3 +49,13 @@ $script = (Resolve-Path tools/character-pipeline/store_review.py).Path
 ```
 
 Evidence: `docs/evidence/phase-3b/khanh-linh/` contains captured version output, two execution reports, and neutral Cycles frames. `assets/characters/pte002/` holds the packed editable source and standalone GLB. `source-front.png` is the evaluated pre-export mesh; `front.png` is the re-import. Their materials, face and silhouette visually agree. The bob is jaw-length and obscures one eye; it is not yet the shoulder-length, clear-profile style in the character bible. Do not treat this prototype as approved. No integration, animation, LOD, or deployment.
+
+## Revision 02 — hairstyle comparison (CEO decision pending)
+
+Rollback point: `checkpoint/pte002-visual-r01` (`076be7d`). This preserves the original packed source, bob GLB and review frames. The three new sources and GLBs live under `assets/characters/pte002/revision-02`. Open `docs/evidence/phase-3b/khanh-linh/revision-02/comparison.png`: columns A/B/C; rows front, three-quarter, profile, full-body front, full-body three-quarter and back. Individual full-resolution frames and verification JSON are in each lettered directory. The frames are Cycles renders of the GLBs after empty-scene import, with fixed cameras, studio lights, expression and clothing.
+
+A: centered, straighter shoulder-length cut. B: offset part, layered tips and soft frame; the distinction from A is subtle. C: more pronounced waves at the sides. Each exposes both eyes in front. Brow/lid positions, neutral lips, skin response, blouse and charcoal skirt were preserved without new makeup or material changes. Geometry hashes cover every evaluated non-hair mesh against the checkpoint. No obvious eye penetration or collar breakthrough in the static front and profile studies. Hair reads as broad glossy ribbons at close range; C also shows a small warm-colored gap in the back view. No animated fit or browser performance assessment is implied. These are visual candidates, not production sign-off.
+
+All three imported with 7 meshes, 43,506 triangles (+7,958 versus 35,548), 9 embedded images, 8 materials and 13,332,652 bytes each (original 14,633,724 bytes). Mesh validation, material slot checks and texture decoding passed. Hair alone received shape edits, smooth subdivision, black tint with retained source alpha, and roughness/specular changes. No change to runtime assets.
+
+Rebuild with the registered Store launcher and the same isolated MPFB profile as above. Run `-b --factory-startup --python <absolute-path-to-hair_review.py> -- A`, then B and C. After all reports complete, run `tools/character-pipeline/hair_board.ps1` to assemble the board from the 18 saved frames.
