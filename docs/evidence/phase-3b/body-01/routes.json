@@ -1,0 +1,50 @@
+[
+    {
+        "status":  200,
+        "route":  "/"
+    },
+    {
+        "status":  200,
+        "route":  "/employees"
+    },
+    {
+        "status":  200,
+        "route":  "/departments"
+    },
+    {
+        "status":  200,
+        "route":  "/tasks"
+    },
+    {
+        "status":  200,
+        "route":  "/meetings"
+    },
+    {
+        "status":  200,
+        "route":  "/knowledge"
+    },
+    {
+        "status":  200,
+        "route":  "/approvals"
+    },
+    {
+        "status":  200,
+        "route":  "/models"
+    },
+    {
+        "status":  200,
+        "route":  "/budget"
+    },
+    {
+        "status":  200,
+        "route":  "/audit"
+    },
+    {
+        "status":  200,
+        "route":  "/settings"
+    },
+    {
+        "status":  200,
+        "route":  "/office"
+    }
+]

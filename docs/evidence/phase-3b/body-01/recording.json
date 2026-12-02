@@ -1,0 +1,59 @@
+{
+  "seconds": 96,
+  "fps": 15,
+  "frames": 1440,
+  "plan": [
+    [
+      0,
+      "IDLE"
+    ],
+    [
+      6,
+      "START_WALKING"
+    ],
+    [
+      17,
+      "STOP_WALKING"
+    ],
+    [
+      23,
+      "TURNING"
+    ],
+    [
+      30,
+      "SITTING_DOWN"
+    ],
+    [
+      35,
+      "TYPING"
+    ],
+    [
+      47,
+      "STANDING_UP"
+    ],
+    [
+      53,
+      "READING"
+    ],
+    [
+      62,
+      "LISTENING"
+    ],
+    [
+      70,
+      "TALKING"
+    ],
+    [
+      80,
+      "MEETING"
+    ],
+    [
+      91,
+      "STANDING_UP"
+    ],
+    [
+      95,
+      "IDLE"
+    ]
+  ]
+}
